@@ -1,0 +1,23 @@
+
+version: 2
+
+sources:
+  - name: fhir_synthea
+    database: bigquery-public-data
+    schema: fhir_synthea
+    tables:
+      - name: patient
+        description: "Demographic data for the synthetic population."
+      - name: encounter
+        description: "Clinical visits and interactions."
+      - name: observation
+        description: "Vitals, lab results, and clinical measurements."
+      - name: condition
+        description: "Diagnoses and health problems."
+      - name: procedure
+        description: "Surgeries, exams, and other medical actions."
+      - name: claim
+        description: "Claim data"
+      - name: explanation_of_benefit
+        description: "EOB responses from the payor"
+

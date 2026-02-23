@@ -1,0 +1,109 @@
+[0m21:46:39.626373 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b31c74fa900>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b31c7f97f20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b31c74f8a70>]}
+
+
+============================== 21:46:39.634803 | 97c12599-3c0d-44a6-9b94-fbdc5d66e801 ==============================
+[0m21:46:39.634803 [info ] [MainThread]: Running with dbt=1.11.4
+[0m21:46:39.636121 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt init patient_journey_360', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'fail_fast': 'False', 'log_cache_events': 'False', 'version_check': 'True', 'no_print': 'None', 'quiet': 'False', 'introspect': 'True', 'use_colors': 'True', 'empty': 'None', 'static_parser': 'True', 'printer_width': '80', 'log_format': 'default', 'target_path': 'None', 'write_json': 'True', 'log_path': 'logs', 'profiles_dir': '/root/.dbt', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'debug': 'False', 'indirect_selection': 'eager', 'warn_error': 'None'}
+[0m21:46:39.653140 [info ] [MainThread]: Creating dbt configuration folder at /root/.dbt
+[0m21:46:39.656761 [debug] [MainThread]: Starter project path: /usr/local/lib/python3.12/dist-packages/dbt/include/starter_project
+[0m21:46:39.881562 [info ] [MainThread]: 
+Your new dbt project "patient_journey_360" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m21:46:39.885336 [info ] [MainThread]: Setting up your profile.
+[0m21:52:19.654976 [error] [MainThread]: Encountered an error:
+
+[0m21:52:19.661581 [error] [MainThread]: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/dbt/cli/main.py", line 483, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/dbt/task/init.py", line 346, in run
+    self.setup_profile(profile_name)
+  File "/usr/local/lib/python3.12/dist-packages/dbt/task/init.py", line 262, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "/usr/local/lib/python3.12/dist-packages/dbt/task/init.py", line 179, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "/usr/local/lib/python3.12/dist-packages/dbt/task/init.py", line 163, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/dbt/task/init.py", line 129, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/termui.py", line 171, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/click/termui.py", line 154, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/dbt/cli/requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/dbt/cli/requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/dbt/cli/main.py", line 482, in init
+    with InitTask(ctx.obj["flags"]) as task:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/dbt/task/base.py", line 75, in __exit__
+    os.chdir(self.orig_dir)
+KeyboardInterrupt
+
+[0m21:52:19.663393 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 340.17422, "process_in_blocks": "214176", "process_kernel_time": 16.809992, "process_mem_max_rss": "469204", "process_out_blocks": "155336", "process_user_time": 51.860947}
+[0m21:52:19.665275 [debug] [MainThread]: Command `dbt init` failed at 21:52:19.665016 after 340.18 seconds
+[0m21:52:19.666296 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b31c7bf20f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b31aa3f5ee0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b31aa465d90>]}
+[0m21:52:19.667985 [debug] [MainThread]: Flushing usage events
+[0m21:52:19.945512 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m21:53:55.671652 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f06e0b29af0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f06e2fa2480>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f06e2e041d0>]}
+
+
+============================== 21:53:55.682369 | 103b52df-9dd9-436f-ae1d-b668ec3c9988 ==============================
+[0m21:53:55.682369 [info ] [MainThread]: Running with dbt=1.11.4
+[0m21:53:55.683935 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'log_path': 'logs', 'no_print': 'None', 'write_json': 'True', 'quiet': 'False', 'log_format': 'default', 'debug': 'False', 'warn_error': 'None', 'printer_width': '80', 'empty': 'None', 'target_path': 'None', 'cache_selected_only': 'False', 'partial_parse': 'True', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt init patient_journey_360', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': '/root/.dbt', 'use_colors': 'True', 'version_check': 'True', 'introspect': 'True', 'fail_fast': 'False'}
+[0m21:53:55.707722 [info ] [MainThread]: A project called patient_journey_360 already exists here.
+[0m21:53:55.711487 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.17814447, "process_in_blocks": "3992", "process_kernel_time": 0.460649, "process_mem_max_rss": "124896", "process_out_blocks": "0", "process_user_time": 6.224661}
+[0m21:53:55.712896 [debug] [MainThread]: Command `dbt init` succeeded at 21:53:55.712632 after 0.18 seconds
+[0m21:53:55.714090 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f06dfe77b30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f06dfe77b60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f06e0deb1a0>]}
+[0m21:53:55.715111 [debug] [MainThread]: Flushing usage events
+[0m21:53:56.012671 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:58:27.327313 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a6bc256a390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a6bc2149100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a6bc23c8650>]}
+
+
+============================== 02:58:28.778930 | 743737a2-6379-4612-beb7-34ae6dc1db49 ==============================
+[0m02:58:28.778930 [info ] [MainThread]: Running with dbt=1.11.4
+[0m02:58:28.780163 [debug] [MainThread]: running dbt with arguments {'log_path': 'logs', 'introspect': 'True', 'log_cache_events': 'False', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': '/root/.dbt', 'invocation_command': 'dbt init patient_journey_360', 'use_experimental_parser': 'False', 'cache_selected_only': 'False', 'target_path': 'None', 'empty': 'None', 'indirect_selection': 'eager', 'printer_width': '80', 'fail_fast': 'False', 'warn_error': 'None', 'quiet': 'False', 'partial_parse': 'True', 'debug': 'False', 'write_json': 'True', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'log_format': 'default', 'version_check': 'True', 'use_colors': 'True'}
+[0m02:58:28.792175 [info ] [MainThread]: Creating dbt configuration folder at /root/.dbt
+[0m02:58:28.794615 [info ] [MainThread]: A project called patient_journey_360 already exists here.
+[0m02:58:28.796245 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 1.7156813, "process_in_blocks": "21352", "process_kernel_time": 0.443669, "process_mem_max_rss": "125968", "process_out_blocks": "10328", "process_user_time": 6.256712}
+[0m02:58:28.797141 [debug] [MainThread]: Command `dbt init` succeeded at 02:58:28.796948 after 1.72 seconds
+[0m02:58:28.797817 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a6bc1c32000>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a6bc6b79100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a6bc1b75010>]}
+[0m02:58:28.798597 [debug] [MainThread]: Flushing usage events
+[0m02:58:29.081204 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:32:21.744515 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7911fba69f10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7911fd6468a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7911fd039ee0>]}
+
+
+============================== 16:32:23.419113 | 14e93fdb-edca-45f2-b58e-b42eaf69071e ==============================
+[0m16:32:23.419113 [info ] [MainThread]: Running with dbt=1.11.4
+[0m16:32:23.420574 [debug] [MainThread]: running dbt with arguments {'cache_selected_only': 'False', 'quiet': 'False', 'send_anonymous_usage_stats': 'True', 'log_path': 'logs', 'printer_width': '80', 'fail_fast': 'False', 'version_check': 'True', 'no_print': 'None', 'indirect_selection': 'eager', 'log_format': 'default', 'use_colors': 'True', 'profiles_dir': '/root/.dbt', 'empty': 'None', 'target_path': 'None', 'use_experimental_parser': 'False', 'debug': 'False', 'partial_parse': 'True', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'static_parser': 'True', 'warn_error': 'None', 'invocation_command': 'dbt init patient_journey_360', 'write_json': 'True'}
+[0m16:32:23.431259 [info ] [MainThread]: Creating dbt configuration folder at /root/.dbt
+[0m16:32:23.433982 [info ] [MainThread]: A project called patient_journey_360 already exists here.
+[0m16:32:23.435619 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 2.0756476, "process_in_blocks": "21352", "process_kernel_time": 0.313504, "process_mem_max_rss": "125864", "process_out_blocks": "10328", "process_user_time": 4.562116}
+[0m16:32:23.436328 [debug] [MainThread]: Command `dbt init` succeeded at 16:32:23.436199 after 2.08 seconds
+[0m16:32:23.437535 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7911fbd78800>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7911fc300f80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7911fcff9250>]}
+[0m16:32:23.438180 [debug] [MainThread]: Flushing usage events
+[0m16:32:24.220211 [debug] [MainThread]: An error was encountered while trying to flush usage events

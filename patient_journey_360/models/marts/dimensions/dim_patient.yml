@@ -1,0 +1,34 @@
+version: 2
+models:
+- name: dim_patient
+  description: Dimension table for all patients
+  columns:
+  - name: patient_sk
+    description: Surrogate key for each patient
+    tests:
+    - unique
+    - not_null
+  - name: patient_id
+    description: Source system patient ID
+    tests:
+    - not_null
+  - name: gender
+    description: Patient gender code
+    tests:
+    - accepted_values:
+        arguments:
+          values:
+          - M
+          - F
+          - O
+  - name: age
+    description: Calculated age in years
+    tests:
+    - not_null
+    - dbt_utils.expression_is_true:
+        arguments:
+          expression: age >= 0
+  tests:
+  - dbt_utils.at_least_one_row
+  - patient_historical_consistency
+

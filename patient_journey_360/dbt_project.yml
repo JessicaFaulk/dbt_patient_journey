@@ -1,0 +1,26 @@
+analysis-paths:
+- analyses
+clean-targets:
+- target
+- dbt_packages
+macro-paths:
+- macros
+model-paths:
+- models
+models:
+      +materialized: view
+name: patient_journey_360
+profile: patient_journey_360
+seed-paths:
+- seeds
+seeds:
+    +materialized: seed
+    +gender_lookup:
+snapshot-paths:
+- snapshots
+test-paths:
+- tests
+vars:
+  limit_size: 10
+  surrogate_key_treat_nulls_as_empty_strings: true
+version: 1.0.0
